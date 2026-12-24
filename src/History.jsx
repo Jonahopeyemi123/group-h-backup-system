@@ -38,7 +38,15 @@ function History({ history }) {
       <ul>
         {shown.map((b) => (
           <li key={b.id}>
-            <span>{b.name}<small>{b.date}, {formatSize(b.size)}</small></span>
+            <span>
+              {b.name}<small>{b.date}, {formatSize(b.size)}</small>
+              {b.files && (
+                <details>
+                  <summary>View files</summary>
+                  {b.files.map((f, i) => <small key={i}>{f.name}, {formatSize(f.size)}</small>)}
+                </details>
+              )}
+            </span>
             <span className={`tag ${b.status}`}>{b.status}</span>
             <button disabled={busy || b.status !== 'Success'} onClick={() => restore(b)}>Restore</button>
           </li>

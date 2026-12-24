@@ -11,6 +11,7 @@ export async function runBackup(files, onProgress) {
     name: files.length === 1 ? files[0].name : `${files.length} files`,
     date: new Date().toLocaleString(),
     size: files.reduce((sum, f) => sum + f.size, 0),
+    files: files.map((f) => ({ name: f.webkitRelativePath || f.name, size: f.size })),
     status: 'Success',
   }
 }
